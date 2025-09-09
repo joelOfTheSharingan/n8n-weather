@@ -1,0 +1,179 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "aa463c92-ef55-4269-bbee-f9f27e1732e0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://api.openweathermap.org/data/2.5/weather?q=Kochi,in&appid=7e90e2584618ef71e7761df010bf6145&units=metric",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "edf30829-01da-47a6-9572-57d25232d483",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7824358e-ea6a-484b-a30a-1f2e5938784e",
+              "name": "city",
+              "value": "={{$json[\"name\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "b746d545-7349-455a-92c8-9ce6c77e6e2a",
+              "name": "country",
+              "value": "={{$json[\"sys\"][\"country\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "434cf9f9-5869-421c-8414-6c229de864c0",
+              "name": "temp",
+              "value": "={{$json[\"main\"][\"temp\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "2d98e7d3-fbc7-4185-b764-18d2e898f310",
+              "name": "feels_like",
+              "value": "={{$json[\"main\"][\"feels_like\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "cbd602aa-c7e5-4b49-9c56-24b00b6e5eca",
+              "name": "weather_main",
+              "value": "={{$json[\"weather\"][0][\"main\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "fa2475ee-cc2e-4475-bfad-416d2b1c8f84",
+              "name": "weather_desc",
+              "value": "={{$json[\"weather\"][0][\"description\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "9cc1886f-9299-4d2d-957d-0f70bcc24837",
+              "name": "humidity",
+              "value": "={{$json[\"main\"][\"humidity\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "c7aed7cd-ce62-43e7-a7fc-79e9fb896314",
+              "name": "wind_speed",
+              "value": "={{$json[\"wind\"][\"speed\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "970744c3-b408-457b-b53b-13dcd8714f65",
+              "name": "rain_1h",
+              "value": "={{$json[\"rain\"] ? $json[\"rain\"][\"1h\"] : \"0\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "b039e21e-fbeb-4e36-b9dd-fbc2f688fb62",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "sendTo": "joelmgeorge.2010@gmail.com",
+        "subject": "Hello World!",
+        "message": "=<div style=\"font-family: 'Courier New', monospace; max-width: 450px; margin: 20px auto; padding: 20px; border-radius: 16px; \n            background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: #f0f0f0; box-shadow: 0 8px 20px rgba(0,0,0,0.25); border: 1px solid #0f172a;\">\n  \n  <!-- Header -->\n  <h2 style=\"margin: 0 0 12px 0; font-size: 22px; letter-spacing: 1px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);\">\n    🌤 Weather Update: {{$json[\"city\"]}}\n  </h2>\n\n  <!-- Weather Status Badge -->\n  <p style=\"margin: 8px 0; font-size: 16px;\">\n    <span style=\"background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px;\">\n      {{$json[\"weather_main\"]}} - {{$json[\"weather_desc\"]}}\n    </span>\n  </p>\n\n  <!-- Temperature & Humidity Chips -->\n  <div style=\"display: flex; gap: 10px; margin: 12px 0;\">\n    <span style=\"background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 12px; font-weight: bold;\">\n      🌡 Temp: {{$json[\"temp\"]}}°C\n    </span>\n    <span style=\"background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 12px; font-weight: bold;\">\n      💧 Humidity: {{$json[\"humidity\"]}}%\n    </span>\n  </div>\n\n  <!-- Footer Note -->\n  <p style=\"font-size: 14px; color: #d1d5db; margin-top: 16px; border-top: 1px dashed rgba(255,255,255,0.3); padding-top: 8px;\">\n    ⚡ Stay ahead of the weather! Keep coding and stay safe.  \n  </p>\n</div>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        0
+      ],
+      "id": "28d903ba-d3ea-49b8-ac9c-4b0e6544c988",
+      "name": "Send a message",
+      "webhookId": "956fd3e0-9a4c-48fd-8b4a-31a9da2c95e1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Z35kubXuLyzr1Qaw",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e8682599-21e3-4fc9-8489-1311f8ae0381",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7a719e90c8809c1199ed7cfaf657189a229e23815ceafb3eb0f1bb5f582c091b"
+  },
+  "id": "DePr7WUotWytPOyK",
+  "tags": []
+}
